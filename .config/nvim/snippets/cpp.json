@@ -1,0 +1,41 @@
+{
+	"main": {
+		"prefix": "main",
+		"body": [
+			"#include <iostream>",
+			"",
+			"int main() {",
+			"\t$1",
+			"\treturn 0;",
+			"}"
+		]
+	},
+	"coutln": {
+		"prefix": "coutln",
+		"body": [
+			"std::cout << $1 << '\\n';$0"
+		]
+	},
+	"struct": {
+		"prefix": "struct",
+		"body": [
+			"struct ${1:Name} {",
+			"\t$2",
+			"};"
+		]
+	},
+	"class": {
+		"prefix": "class",
+		"body": [
+			"class ${1:Name} {",
+			"\t$2",
+			"};"
+		]
+	},
+	"size_t": {
+		"prefix": "size_t",
+		"body": [
+			"std::size_t"
+		]
+	}
+}

@@ -1,4 +1,8 @@
+vim.loader.enable()
+
 vim.g.mapleader = " "
 
-require("options")
-require("keymaps")
+require("nv.options")
+require("nv.keymaps")
+require("nv.plugins")
+require("nv.ui")
