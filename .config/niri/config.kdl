@@ -5,19 +5,19 @@ include "layout.kdl"
 include "keybinds.kdl"
 include "winrules.kdl"
 include "misc.kdl"
-
-workspace "terminal"
-
-window-rule {
-    match app-id="kitty$"
-    match app-id="dev.zed.Zed$"
-    open-on-workspace "terminal"
-}
-
-workspace "browser"
-
-window-rule {
-    match app-id="google-chrome$"
-    match app-id="zen$"
-    open-on-workspace "browser"
-}
+//
+// workspace "terminal"
+//
+// window-rule {
+//     match app-id="kitty$"
+//     match app-id="dev.zed.Zed$"
+//     open-on-workspace "terminal"
+// }
+//
+// workspace "browser"
+//
+// window-rule {
+//     match app-id="google-chrome$"
+//     match app-id="zen$"
+//     open-on-workspace "browser"
+// }

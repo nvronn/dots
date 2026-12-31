@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import qs.config
 
 PopupWindow {
     id: popup
@@ -7,7 +8,6 @@ PopupWindow {
     default property alias content: column.data
     required property Item target
     property bool alignRight: false
-    property int menuWidth: 160
 
     visible: false
     grabFocus: true
@@ -16,9 +16,9 @@ PopupWindow {
     anchor.item: target
     anchor.edges: Edges.Bottom | (alignRight ? Edges.Right : Edges.Left)
     anchor.gravity: Edges.Bottom | (alignRight ? Edges.Left : Edges.Right)
-    anchor.margins.top: -4
+    anchor.margins.bottom: -6
 
-    implicitWidth: menuWidth
+    implicitWidth: Theme.menuWidth
     implicitHeight: column.implicitHeight + Theme.popupPadding * 2
 
     Rectangle {

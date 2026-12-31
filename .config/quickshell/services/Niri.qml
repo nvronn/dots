@@ -18,29 +18,29 @@ Singleton {
         return name.charAt(0).toUpperCase() + name.slice(1);
     }
 
+    function focusWorkspace(output, idx) {
+        Quickshell.execDetached(["sh", "-c", "niri msg action focus-monitor \"$1\" && niri msg action focus-workspace \"$2\"", "sh", output, String(idx)]);
+    }
+
+    function patch(list, id, changes) {
+        return list.map(item => item.id === id ? Object.assign({}, item, changes) : item);
+    }
+
     function handle(event) {
         if (event.WorkspacesChanged) {
             workspaces = event.WorkspacesChanged.workspaces;
         } else if (event.WorkspaceActivated) {
-            const {
-                id,
-                focused
-            } = event.WorkspaceActivated;
+            const { id, focused } = event.WorkspaceActivated;
             const target = workspaces.find(w => w.id === id);
             if (!target)
                 return;
             workspaces = workspaces.map(w => Object.assign({}, w, {
-                    is_active: w.output === target.output ? w.id === id : w.is_active,
-                    is_focused: focused ? w.id === id : w.is_focused
-                }));
+                is_active: w.output === target.output ? w.id === id : w.is_active,
+                is_focused: focused ? w.id === id : w.is_focused
+            }));
         } else if (event.WorkspaceUrgencyChanged) {
-            const {
-                id,
-                urgent
-            } = event.WorkspaceUrgencyChanged;
-            workspaces = workspaces.map(w => w.id === id ? Object.assign({}, w, {
-                    is_urgent: urgent
-                }) : w);
+            const { id, urgent } = event.WorkspaceUrgencyChanged;
+            workspaces = patch(workspaces, id, { is_urgent: urgent });
         } else if (event.WindowsChanged) {
             windows = event.WindowsChanged.windows;
             const win = windows.find(w => w.is_focused);

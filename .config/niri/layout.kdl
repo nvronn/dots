@@ -1,5 +1,5 @@
 layout {
-    gaps 8
+    gaps 4
     background-color "transparent"
 
     preset-column-widths {
@@ -7,78 +7,42 @@ layout {
         proportion 1.0
     }
 
-    // preset-window-heights {}
-
-    default-column-width { 
-        proportion 1.0;
+    default-column-width {
+        proportion 1.0
     }
 
+    // macOS has no coloured focus ring
     focus-ring {
-        // off
-        width 1
-        active-color "#7aa2f7"
-        inactive-color "#3b4261"
-
-        // Tokyo Night blue-to-purple gradient
-        // active-gradient from="#7aa2f7" to="#bb9af7" angle=45
-    }
-
-    border {
         off
-        width 2
-        active-color "#ffc87f"
-        inactive-color "#505050"
-        urgent-color "#9b0000"
     }
 
-    shadow {
-        // Uncomment the next line to enable shadows.
+    // thin translucent hairline around windows
+    border {
         on
-
-        // By default, the shadow draws only around its window, and not behind it.
-        // Uncomment this setting to make the shadow draw behind its window.
-        //
-        // Note that niri has no way of knowing about the CSD window corner
-        // radius. It has to assume that windows have square corners, leading to
-        // shadow artifacts inside the CSD rounded corners. This setting fixes
-        // those artifacts.
-        //
-        // However, instead you may want to set prefer-no-csd and/or
-        // geometry-corner-radius. Then, niri will know the corner radius and
-        // draw the shadow correctly, without having to draw it behind the
-        // window. These will also remove client-side shadows if the window
-        // draws any.
-        //
-        // draw-behind-window true
-
-        // You can change how shadows look. The values below are in logical
-        // pixels and match the CSS box-shadow properties.
-
-        // Softness controls the shadow blur radius.
-        softness 10
-
-        // Spread expands the shadow.
-        spread 2
-
-        // Offset moves the shadow relative to the window.
-        offset x=0 y=6
-
-        // You can also change the shadow color and opacity.
-        color "#0007"
+        width 2
+        active-color "#ffffff40"
+        inactive-color "#ffffff1f"
+        urgent-color "#ff453a"
     }
 
-    struts {
-        // left 64
-        // right 64
-        // top 64
-        // bottom 64
+    // large soft drop shadow, stronger on the focused window
+    shadow {
+        on
+        softness 40
+        spread 2
+        offset x=0 y=12
+        color "#00000080"
+        inactive-color "#00000045"
     }
 
     tab-indicator {
         position "top"
+        width 12
+        gap 2
+        corner-radius 2
+        active-color "#0a84ff"
+        inactive-color "#636366"
     }
 
     center-focused-column "never"
 }
-
-

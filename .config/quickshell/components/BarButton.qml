@@ -1,9 +1,11 @@
 import QtQuick
+import qs.config
 
 Rectangle {
     id: root
 
     default property alias content: row.data
+    property bool shown: true
     property bool active: false
 
     signal clicked
@@ -12,7 +14,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + Theme.itemPadding
     implicitHeight: Theme.itemHeight
     radius: Theme.radius
-    color: active || area.containsMouse ? Theme.hoverBg : "transparent"
+    color: active ? Theme.activeBg : area.containsMouse ? Theme.hoverBg : "transparent"
 
     Row {
         id: row

@@ -1,2 +1,3 @@
-spawn-at-startup "swaybg" "-i" "/home/nv/Pictures/miles.jpg" "-m" "fill"
-spawn-at-startup "qs" 
+// spawn-at-startup "swaybg" "-i" "/home/nv/Pictures/miles.jpg" "-m" "fill"
+// spawn-at-startup "qs"
+spawn-at-startup "swayidle" "-w" "timeout" "300" "qs ipc call lock activate" "before-sleep" "qs ipc call lock activate"
