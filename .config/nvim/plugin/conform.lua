@@ -4,25 +4,21 @@ require("conform").setup({
 		cpp = { "clang-format" },
 		go = { "goimports" },
 		lua = { "stylua" },
-		python = {
-			"ruff_fix",
-			"ruff_format",
-			"ruff_organize_imports",
-		},
+		python = { "ruff_fix", "ruff_organize_imports", "ruff_format" },
 	},
 
-	-- formatters = {
-	-- 	["clang-format"] = {
-	-- 		prepend_args = {
-	-- 			"--style={"
-	-- 				.. "BasedOnStyle: LLVM,"
-	-- 				.. "IndentWidth: 4,"
-	-- 				.. "AllowShortFunctionsOnASingleLine: false,"
-	-- 				.. "AllowShortBlocksOnASingleLine: false"
-	-- 				.. "}",
-	-- 		},
-	-- 	},
-	-- },
+	formatters = {
+		["clang-format"] = {
+			prepend_args = {
+				"--style={"
+					.. "BasedOnStyle: LLVM,"
+					.. "IndentWidth: 4,"
+					.. "AllowShortFunctionsOnASingleLine: false,"
+					.. "AllowShortBlocksOnASingleLine: false"
+					.. "}",
+			},
+		},
+	},
 
 	default_format_opts = {
 		timeout_ms = 3000,
