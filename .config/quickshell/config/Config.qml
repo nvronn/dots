@@ -16,10 +16,12 @@ Singleton {
 	readonly property string osdPosition: "topRight"
 	readonly property int osdTimeout: 1500          
 	readonly property int brightnessStep: 5  
+	readonly property var terminal: ["kitty", "-e"]
+	readonly property string lockWallpaper: "/home/nv/Downloads/into-the-spider-verse.jpg" 
 
     // separator: true draws a line above that entry
     readonly property var powerMenu: [
-        { label: "Lock Screen", command: ["swaylock"] },
+        { label: "Lock Screen", command: ["qs", "ipc", "call", "lock", "lock"] },
         { label: "Sleep", command: ["systemctl", "suspend"] },
         { label: "Restart", command: ["systemctl", "reboot"], separator: true },
         { label: "Shut Down", command: ["systemctl", "poweroff"] },

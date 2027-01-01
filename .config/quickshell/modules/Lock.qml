@@ -4,74 +4,39 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pam
 import qs.config
+import qs.components
 
 Scope {
     id: root
 
     property string password: ""
-    property string status: ""
-    property bool testing: false // auto-unlocks after 30s; set false once verified
+    property string error: ""
 
     function submit() {
-        if (pam.active || password === "")
+        if (password === "" || pam.active)
             return;
-        status = "Checking...";
-        if (!pam.start()) {
-            password = "";
-            status = "Could not start PAM";
-        }
-    }
-
-    function unlock() {
-        if (pam.active)
-            pam.abort();
-        password = "";
-        status = "";
-        sessionLock.locked = false;
+        error = "";
+        pam.start();
     }
 
     IpcHandler {
         target: "lock"
-        function activate(): void {
-            root.password = "";
-            root.status = "";
-            sessionLock.locked = true;
+        function lock(): void {
+            session.locked = true;
         }
     }
 
     PamContext {
         id: pam
-        // Use a dedicated /etc/pam.d/quickshell config (or "passwd" / "login" depending on your distro)
-        config: "passwd"
-
-        onPamMessage: {
-            if (responseRequired) {
-                respond(root.password);
-                root.password = "";
-            } else if (message !== "") {
-                root.status = message;
-            }
-        }
-
+        onPamMessage: if (responseRequired)
+            respond(root.password)
         onCompleted: result => {
             root.password = "";
-            if (result === PamResult.Success) {
-                root.unlock();
-            } else {
-                root.status = "Wrong password";
-            }
+            if (result === PamResult.Success)
+                session.locked = false;
+            else
+                root.error = "Wrong password";
         }
-
-        onError: error => {
-            root.password = "";
-            root.status = "PAM error: " + error;
-        }
-    }
-
-    Timer {
-        interval: 30000
-        running: root.testing && sessionLock.locked
-        onTriggered: root.unlock()
     }
 
     SystemClock {
@@ -80,57 +45,67 @@ Scope {
     }
 
     WlSessionLock {
-        id: sessionLock
+        id: session
 
         WlSessionLockSurface {
-            id: surface
-            color: "#1e1e1e"
+            color: "#101014"
 
-            // Only show the password prompt on the primary screen (or the focused surface)
-            readonly property bool isPrimary: surface.screen === Quickshell.screens[0]
+            Image {
+                anchors.fill: parent
+                source: Config.lockWallpaper ? "file://" + Config.lockWallpaper : ""
+                fillMode: Image.PreserveAspectCrop
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                color: "#66000000"
+            }
 
             Column {
-                anchors.centerIn: parent
-                spacing: 16
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: parent.height * 0.12
 
-                Text {
+                BarText {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    color: Theme.fg
-                    font.pixelSize: 72
-                    text: Qt.formatDateTime(clock.date, "hh:mm")
+                    text: Qt.formatDateTime(clock.date, "dddd, d MMMM")
+                    font.pixelSize: 22
                 }
 
-                Rectangle {
-                    visible: surface.isPrimary
+                BarText {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    width: 280
-                    height: 40
-                    radius: 12
-                    color: "#2c2c2e"
-                    opacity: pam.active ? 0.6 : 1.0
+                    text: Qt.formatDateTime(clock.date, "h:mm")
+                    font.pixelSize: 96
+                    font.weight: Font.Bold
+                }
+            }
+
+            Column {
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: parent.height * 0.75
+                spacing: 10
+
+                Rectangle {
+                    width: 240
+                    height: 34
+                    radius: 17
+                    color: Theme.activeBg
 
                     TextInput {
                         id: input
                         anchors.fill: parent
-                        anchors.margins: 10
-                        color: Theme.fg
+                        anchors.leftMargin: 16
+                        anchors.rightMargin: 16
+                        verticalAlignment: TextInput.AlignVCenter
                         echoMode: TextInput.Password
+                        color: Theme.fg
                         clip: true
-                        enabled: !pam.active
-                        focus: surface.isPrimary
+                        focus: true
+                        readOnly: pam.active
 
-                        Component.onCompleted: {
-                            if (surface.isPrimary)
-                                forceActiveFocus();
-                        }
-
-                        onEnabledChanged: {
-                            if (enabled && surface.isPrimary)
-                                forceActiveFocus();
-                        }
-
+                        Component.onCompleted: forceActiveFocus()
                         onTextEdited: root.password = text
                         onAccepted: root.submit()
+                        Keys.onEscapePressed: root.password = ""
 
                         Connections {
                             target: root
@@ -142,11 +117,10 @@ Scope {
                     }
                 }
 
-                Text {
-                    visible: surface.isPrimary && root.status !== ""
+                BarText {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    color: Theme.fgMuted
-                    text: root.status
+                    text: pam.active ? "Checking…" : root.error || "Enter password"
+                    color: root.error ? Theme.critical : Theme.fgMuted
                 }
             }
         }

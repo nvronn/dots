@@ -2,6 +2,7 @@ import QtQuick
 import qs.config
 import qs.components
 import Quickshell
+import QtQuick.Effects
 import Quickshell.Services.UPower
 
 BarButton {
@@ -38,19 +39,13 @@ BarButton {
         font.pixelSize: Theme.fontSizeSmall
     }
 
-    SvgIcon {
-        anchors.verticalCenter: parent.verticalCenter
-        visible: root.plugged
-        name: "bolt"
-        size: Theme.iconSizeSmall
-    }
-
     Item {
         anchors.verticalCenter: parent.verticalCenter
         width: 27
         height: 13
 
         Rectangle {
+            id: body
             width: 24
             height: 13
             radius: 4
@@ -75,6 +70,23 @@ BarButton {
             height: 5
             radius: 1
             color: Theme.outline
+        }
+
+        // last, so it draws on top of the battery
+        SvgIcon {
+            anchors.centerIn: body
+            visible: root.plugged
+            name: "bolt"
+            size: 14
+
+            layer.enabled: true
+            layer.effect: MultiEffect {
+                shadowEnabled: true
+                shadowColor: "black"
+                shadowBlur: 0.2
+                shadowHorizontalOffset: 0
+                shadowVerticalOffset: 0
+            }
         }
     }
 }
